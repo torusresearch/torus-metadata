@@ -101,10 +101,34 @@ branch dependabot-docker
 echo "FROM node:26.13.0-alpine" > Dockerfile && git add . && git commit -q --author="$dep_author" -m 'chore(deps): bump node from 24.22.3-alpine to 26.13.0-alpine'
 expect "a Dependabot docker bump that changes what ships needs a human" fail
 
+branch dependabot-docker-with-entry
+echo "FROM node:26.13.0-alpine" > Dockerfile && git add . && git commit -q --author="$dep_author" -m 'chore(deps): bump node from 24.22.3-alpine to 26.13.0-alpine'
+printf -- '---\n"app": patch\n---\n\nDocker.\n' > .changeset/docker.md && git add . && git commit -qm entry
+expect "a Dependabot docker bump with a changeset passes" pass
+
 export HEAD_REF=dependabot/npm_and_yarn/multi-1234
 branch dependabot-mixed
 echo '{"name":"app","version":"1.0.1","dependencies":{"express":"5.3.0"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps): bump express from 5.2.0 to 5.3.0'
 echo '{"name":"app","version":"1.0.1","dependencies":{"express":"5.3.0"},"devDependencies":{"lint-staged":"17.6.2"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps-dev): bump lint-staged from 17.6.1 to 17.6.2'
 expect "a Dependabot pull request with mixed subjects needs a human" fail
+
+branch dependabot-mixed-with-entry
+echo '{"name":"app","version":"1.0.1","dependencies":{"express":"5.3.0"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps): bump express from 5.2.0 to 5.3.0'
+echo '{"name":"app","version":"1.0.1","dependencies":{"express":"5.3.0"},"devDependencies":{"lint-staged":"17.6.2"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps-dev): bump lint-staged from 17.6.1 to 17.6.2'
+printf -- '---\n"app": patch\n---\n\nMixed.\n' > .changeset/mixed.md && git add . && git commit -qm entry
+expect "a mixed Dependabot pull request with a changeset passes" pass
+
+export HEAD_REF=feat/source
+branch human-with-devdep
+echo '{"name":"app","version":"1.0.0","devDependencies":{"lint-staged":"17.6.2"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps-dev): bump lint-staged from 17.6.1 to 17.6.2'
+echo "b" > src/app.ts && git commit -q -a -m 'feat: change source'
+expect "a human branch that contains a Dependabot devDependency commit still needs a changeset" fail
+
+stale_base=$(git rev-parse master)
+git switch -q master
+echo '{"name":"app","version":"1.0.0","devDependencies":{"lint-staged":"17.6.2"}}' > package.json && git commit -q -a --author="$dep_author" -m 'chore(deps-dev): bump lint-staged from 17.6.1 to 17.6.2'
+git switch -q -c human-stale "$stale_base"
+echo "c" > src/app.ts && git commit -q -a -m 'feat: change source on a stale branch'
+expect "a Dependabot devDependency commit that exists only on the base does not waive the check" fail
 
 exit $((failures > 0))
