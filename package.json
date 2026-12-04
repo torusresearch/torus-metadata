@@ -30,7 +30,7 @@
   "author": "Chaitanya Potti",
   "license": "ISC",
   "dependencies": {
-    "@sentry/node": "^11.17.0",
+    "@sentry/node": "^11.21.0",
     "@sesamecare-oss/redlock": "^1.4.0",
     "@toruslabs/eccrypto": "^8.0.0",
     "@toruslabs/loglevel-sentry": "^10.0.0",
@@ -51,7 +51,7 @@
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
     "multihashing-async": "^2.1.4",
-    "mysql2": "3.24.6",
+    "mysql2": "3.26.0",
     "redis": "^6.4.0"
   },
   "devDependencies": {
