@@ -40,7 +40,7 @@ jobs:
         run: mkdir -p kics-results
 
       - name: Run KICS scan
-        uses: checkmarx/kics-github-action@4a16c2130b02104dc2624c133d5224080e7cc49b # master 2026-10-16, digest-pinned images
+        uses: checkmarx/kics-github-action@5452991e26981bafd49ea1b871c116e49b27fdb7 # master 2026-10-16, digest-pinned images
         with:
           path: .
           fail_on: critical,high
@@ -50,7 +50,7 @@ jobs:
 
       - name: Upload KICS results
         if: always()
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: kics-results/results.sarif
           category: kics
@@ -87,7 +87,7 @@ jobs:
 
       - name: Upload Trivy results
         if: always()
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-results.sarif
           category: trivy
