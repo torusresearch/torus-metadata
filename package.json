@@ -51,7 +51,7 @@
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
     "multihashing-async": "^2.1.4",
-    "mysql2": "3.24.6",
+    "mysql2": "3.25.0",
     "redis": "^6.4.0"
   },
   "devDependencies": {
